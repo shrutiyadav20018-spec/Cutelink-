@@ -1,0 +1,14 @@
+.status-screen { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px;
+  background: radial-gradient(circle at 20% 10%, #ffd6e4, transparent 45%), radial-gradient(circle at 90% 90%, #e6d6ff, transparent 45%), #fff7fb;
+  font-family: 'Poppins', system-ui, sans-serif; color: #3d2350; }
+.status-card { text-align: center; max-width: 380px; background: #fff; border-radius: 28px; padding: 36px 26px; box-shadow: 0 30px 70px -30px rgba(135,59,255,.45); }
+.status-card h1 { font-size: 22px; margin: 10px 0 6px; }
+.status-card p { color: #7a6390; line-height: 1.6; margin: 0; }
+.status-icon { font-size: 56px; }
+.spin-heart { animation: hb 1.2s ease-in-out infinite; }
+.status-btn { display: inline-block; margin-top: 20px; padding: 12px 22px; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 600;
+  background: linear-gradient(135deg, #FF568B, #873BFF); }
+.status-brand { margin-top: 22px !important; font-size: 12px; }
+.status-brand b { color: #FF568B; }
+.admin-tag { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 100; background: #111; color: #fff; padding: 6px 14px; border-radius: 999px; font: 600 12px 'Poppins', sans-serif; }
+@keyframes hb { 50% { transform: scale(1.15); } }

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CuteLink Admin · Payment verification</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/admin"><img src="/assets/favicon.svg" alt="" width="34" height="34"><span>Cute<b>Link</b> <small class="adm-tag">Admin</small></span></a>
+    <button class="btn btn-sm btn-ghost" id="logoutBtn" hidden>Log out</button>
+  </header>
+
+  <main class="adm">
+    <section id="loginView" class="card login" hidden>
+      <h1>Admin login 🔐</h1>
+      <p class="muted">Verify customer UPI payments and unlock their birthday websites.</p>
+      <form id="loginForm" class="form">
+        <div class="field">
+          <label for="pw">Password</label>
+          <input id="pw" type="password" autocomplete="current-password" required class="pw">
+        </div>
+        <p class="err" id="loginErr"></p>
+        <button class="btn btn-primary btn-block">Log in</button>
+      </form>
+    </section>
+
+    <section id="dashView" hidden>
+      <div class="stats">
+        <div class="stat"><span id="sPending">0</span><em>Waiting for you</em></div>
+        <div class="stat"><span id="sPaid">0</span><em>Unlocked sites</em></div>
+        <div class="stat"><span id="sRevenue">₹0</span><em>Verified revenue</em></div>
+        <div class="stat"><span id="sProjects">0</span><em>Total created</em></div>
+      </div>
+
+      <div class="howto">
+        <b>How to verify:</b> open your UPI app / bank statement → find a received payment of <b>₹<span class="pp">49</span></b> with the same
+        <b>UTR / reference number</b> → tap <b>Approve</b>. If you can’t find it, tap <b>Reject</b> (the customer can resubmit).
+        Never approve without seeing the money in your account.
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-status="pending">Pending</button>
+        <button class="tab" data-status="approved">Approved</button>
+        <button class="tab" data-status="rejected">Rejected</button>
+        <button class="tab" data-status="all">All</button>
+        <button class="btn btn-sm btn-soft refresh" id="refreshBtn">↻ Refresh</button>
+      </div>
+
+      <div id="list" class="list"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
